@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smarter With AI - المحاضرة الثامنة (Vibe Coding)</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#2A1B54',
+                            teal: '#20857D',
+                            green: '#7BBA4E',
+                            light: '#F4F9F8',
+                            darkbg: '#050a09',
+                            darkcard: '#0c1715'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #20857D; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #7BBA4E; }
+        
+        .gradient-text {
+            background: linear-gradient(to left, #2A1B54, #20857D, #7BBA4E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark .gradient-text {
+            background: linear-gradient(to left, #7BBA4E, #20857D, #60A5FA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-gray-800 dark:bg-brand-darkbg dark:text-gray-100 transition-colors duration-300 antialiased selection:bg-brand-green selection:text-white pb-12">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-brand-darkbg/90 border-b-2 border-gray-200 dark:border-brand-teal/50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo Area -->
+                <div class="flex items-center gap-2">
+                    <img src="https://i.postimg.cc/j512mZ0r/lwjw-image-hosting.jpg" alt="Smarter With AI Logo" class="w-12 h-12 rounded-xl object-contain shadow-sm bg-white border-2 border-brand-teal/30 dark:border-brand-teal">
+                    <span class="font-bold text-xl tracking-tight text-brand-dark dark:text-white">Smarter With <span class="text-brand-green">AI</span></span>
+                </div>
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="p-2 rounded-full hover:bg-brand-teal/10 dark:hover:bg-brand-teal/20 transition">
+                    <i id="themeIcon" class="fa-solid fa-moon text-xl text-brand-teal dark:text-brand-green"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero -->
+    <header class="max-w-4xl mx-auto mt-12 px-4 text-center">
+        <div class="inline-block px-5 py-1.5 rounded-full bg-brand-teal/10 text-brand-teal dark:bg-brand-teal/20 dark:text-brand-teal text-sm font-bold mb-6">
+            المحاضرة الثامنة - الدفعة الرابعة
+        </div>
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-black mb-6 gradient-text leading-tight">
+            دليل سحر الـ Vibe Coding 🪄
+        </h1>
+        
+        <!-- نبذة -->
+        <div class="bg-white/80 dark:bg-brand-darkcard/80 backdrop-blur-md p-6 md:p-8 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-lg text-base md:text-lg text-gray-700 dark:text-gray-200 leading-loose text-right mt-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-brand-teal to-brand-green"></div>
+            <strong>نبذة عن الدليل:</strong> في هذا الأسبوع المليء بالسحر التقني، سنتعلم كيف نتحول من مجرد مستخدمين عاديين للذكاء الاصطناعي إلى "مبرمجين" نصنع تطبيقاتنا ومواقعنا الخاصة بكلماتنا فقط! سنبني معاً تطبيقات لمتابعة العادات، وداشبورد لإدارة شغلك مربوطة بـ Google Sheets، ونصمم مواقع احترافية وألعاب تعليمية، وصولاً لبرمجة إضافات متصفح كاملة. كل هذا وأنت لا تعرف سطراً برمجياً واحداً!
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto px-4 py-16 space-y-16">
+
+        <!-- 1. منطقة التعلم (Learning Zone) -->
+        <section id="learning-zone" class="scroll-mt-24 bg-white dark:bg-brand-darkcard border-2 border-gray-100 dark:border-brand-teal/40 rounded-[2rem] p-6 md:p-10 shadow-xl">
+            
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-4 bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal dark:text-brand-green rounded-2xl border border-brand-teal/30">
+                    <i class="fa-solid fa-code text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-black border-b-4 border-brand-green pb-2 inline-block dark:text-white">دليل المحاضرة الثامنة</h2>
+            </div>
+
+            <!-- روابط هامة في بداية الشرح -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12 max-w-4xl mx-auto">
+                <!-- المحاضرة اللايف -->
+                <a href="https://t.me/c/3331953900/6/670" target="_blank" class="bg-gray-50 dark:bg-[#070e0c] rounded-2xl border-2 border-gray-200 dark:border-brand-teal/30 p-5 flex flex-col items-center text-center gap-3 hover:shadow-lg hover:-translate-y-2 hover:border-brand-teal dark:hover:border-brand-green transition-all group">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-teal to-brand-green text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-brands fa-telegram text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-base text-brand-dark dark:text-white">رابط المحاضرة</div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">شاهد التسجيل (تليجرام)</p>
+                    </div>
+                </a>
+
+                <!-- تطبيق المسارات -->
+                <a href="https://mahmoudtaru.github.io/Smarter-Workflows/" target="_blank" class="bg-gray-50 dark:bg-[#070e0c] rounded-2xl border-2 border-gray-200 dark:border-brand-teal/30 p-5 flex flex-col items-center text-center gap-3 hover:shadow-lg hover:-translate-y-2 hover:border-brand-teal dark:hover:border-brand-green transition-all group">
+                    <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-route text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-base text-brand-dark dark:text-white">تطبيق مسارات</div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Smarter Workflows</p>
+                    </div>
+                </a>
+
+                <!-- تطبيق الدبلومة -->
+                <a href="https://mahmoudtaru.github.io/Smarter-With-Ai-Round-4/" target="_blank" class="bg-gray-50 dark:bg-[#070e0c] rounded-2xl border-2 border-gray-200 dark:border-brand-teal/30 p-5 flex flex-col items-center text-center gap-3 hover:shadow-lg hover:-translate-y-2 hover:border-brand-teal dark:hover:border-brand-green transition-all group">
+                    <div class="w-12 h-12 rounded-full bg-brand-dark text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-base text-brand-dark dark:text-white">تطبيق الدبلومة</div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">الدفعة الرابعة الأساسي</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- المحتوى المقروء الضخم -->
+            <div class="prose prose-lg dark:prose-invert max-w-none mt-4 text-gray-800 dark:text-gray-200 leading-loose">
+                
+                <!-- مقدمة الترحيب -->
+                <div class="mb-6 text-xl leading-loose font-bold text-brand-dark dark:text-white">
+                    أهلاً بك يا صديقي في الأسبوع الثامن (وما قبل الأخير) من دبلومة Smarter With AI! 🚀
+                </div>
+                <p class="mb-6">
+                    عمرك كان عندك فكرة أبليكيشن مجنونة هتوفر عليك ساعات من شغلك، بس كل ما تفكر تنفذها تفتكر إنك "مش مبرمج" وتلغي الفكرة؟ أو نفسك تعمل بورتفوليو احترافي بس أسعار المبرمجين خيالية؟ المحاضرة دي هتقلب موازين اللعبة!
+                </p>
+                <div class="bg-brand-teal/10 dark:bg-[#070e0c] border border-brand-teal/30 dark:border-brand-teal/50 rounded-2xl p-6 mb-10 shadow-sm transition hover:shadow-md">
+                    <p class="leading-loose m-0 text-gray-800 dark:text-gray-200 text-lg">
+                        دكتور محمود جابلك الحل السحري: <strong>الـ Vibe Coding</strong>.<br>
+                        النهارده إحنا مش هنكتب محتوى، إحنا هنبرمج تطبيقات ومواقع كاملة من غير ما نكتب سطر كود واحد! يعني إيه Vibe Coding؟ ده مصطلح ظهر بقوة مع تطور الذكاء الاصطناعي، فكرته ببساطة إنك بتتكلم مع الـ AI وتديله الفكرة اللي في دماغك، وهو اللي بيبنيلك الكود وبيعملك الموقع من الألف للياء. إنت مش محتاج أي خبرة برمجية، إنت بس محتاج "الفكرة"! جهز قهوتك المظبوطة، ويلا بينا نعيش. ☕
+                    </p>
+                </div>
+
+                <!-- الباب الأول -->
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-mobile-screen-button text-brand-green text-lg"></i> الباب الأول: برمجة التطبيقات اليومية بـ Gemini Canvas 📱
+                </h3>
+                <p class="mb-6">دكتور محمود بدأ المحاضرة بمشكلة شخصية بتواجهنا كلنا. قال: <em>"أنا كمحمود معنديش أي خبرة برمجية، بس عندي تطبيق عادات على الموبايل بستخدمه يومياً، مشكلته إنه مدفوع! فقررت أعمل تطبيق مجاني خاص بيا وعلى مزاجي"</em>.</p>
+                <p class="mb-6">هنا استخدم دكتور محمود أداة הـ <strong>Canvas</strong> جوه Gemini وكتبله برومبت بسيط جداً: <br>
+                <span class="bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded text-sm italic">"عاوز أعمل تطبيق موبايل خاص بمتابعة العادات اليومية، ويبقى فيه أوبشن إني أضيف العادة والتكرار بتاعها (يومي أو أسبوعي)، ويبقى فيه إني أعلم (صح) لو نفذت العادة عشان يتابع أهدافي، واعملي أرشيف للعادات القديمة. واحب التطبيق يكون ألوانه أخضر ومشتقاته."</span></p>
+                
+                <div class="bg-gray-50 dark:bg-[#0a1412] p-6 rounded-2xl border-2 border-brand-teal/30 shadow-sm mb-10">
+                    <h4 class="font-bold text-brand-dark dark:text-white mb-4 text-lg">في ثواني، الكانفاس طلع الأبليكيشن شغال لايف! تعالوا نقيمه:</h4>
+                    <ul class="list-disc list-inside space-y-3 text-gray-700 dark:text-gray-200">
+                        <li><strong>الألوان:</strong> التزم تماماً بالأخضر ومشتقاته زي ما انطلب.</li>
+                        <li><strong>إضافة العادات:</strong> جربنا نضيف عادة (صلاة الفجر)، صنفناها (روحانيات)، والتكرار (يومي).. العادة اتضافت فوراً!</li>
+                        <li><strong>التتبع (Tracking):</strong> لما بتدوس (صح)، الأبليكيشن بيقولك "إنت أنجزت واحد من العادات" ويحدث معدل الالتزام.</li>
+                        <li><strong>الأرشيف:</strong> موجود وتقدر تنقل ليه العادات اللي خلصتها.</li>
+                    </ul>
+                    <p class="mt-4 text-brand-teal dark:text-brand-green font-bold text-center">بقى معاك أبليكيشن متفصل عليك وتقدر تعدله براحتك (مثلاً تعمله لمتابعة مصاريفك!).</p>
+                </div>
+
+                <!-- الباب الثاني -->
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-file-excel text-brand-green text-lg"></i> الباب الثاني: دمج التطبيقات مع جداول جوجل (Google Sheets) 📊
+                </h3>
+                <p class="mb-6">واحدة من أقوى اللحظات في المحاضرة لما استاذه آيات (مُدرسة قرآن أونلاين) قالت: <em>"أنا محتاجة أبليكيشن يحسبلي مصاريف وحلقات الطلاب، لأن الأسعار مش ثابتة، وموضوع الإكسيل صعب"</em>.</p>
+                <p class="mb-6">دكتور محمود فاتح جيميناي وكتبله: <em>"أنا مدرس قرآن أونلاين، عاوز أعمل تطبيق داشبورد أضيف فيه (مدة الحلقة، التكلفة، اسم الطالب)، وأحسب الدخل، والأهم.. عاوزه يتربط بشيت إكسيل (Google Sheets)"</em>.</p>
+                
+                <div class="bg-white dark:bg-brand-darkcard p-6 rounded-2xl border-l-4 border-l-blue-500 border border-gray-200 dark:border-gray-800 shadow-md mb-8">
+                    <h4 class="font-bold text-brand-dark dark:text-white mb-2 text-xl">النتيجة كانت سحرية! ✨</h4>
+                    <p class="text-gray-700 dark:text-gray-200 leading-loose">
+                        الـ AI طلع أبليكيشن متكامل فيه سجل لآخر الحلقات. استاذه آيات جربت تضيف حلقة جديدة لـ "هيا"، وداست "حفظ".. الحلقة نزلت في الداشبورد. والمفاجأة الأكبر؟ ظهر زرار اسمه <strong>(Export to Google Sheets)</strong>! لما داست عليه، الأبليكيشن نزلها شيت إكسيل دقيق فيه كل البيانات بالوقت والتاريخ! التاسك اللي بياخد ساعات، خلص في ثواني.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-r from-teal-50 to-green-50 dark:from-[#0a1a15] dark:to-[#071310] p-6 rounded-2xl border border-brand-green/30 mb-8 shadow-sm">
+                    <h4 class="font-bold text-brand-dark dark:text-white mb-2 text-lg"><i class="fa-solid fa-tooth text-brand-teal ml-2"></i> أبليكيشن "الأدوية الطبية السريع" (تطبيق دكتور محمود)</h4>
+                    <p class="text-gray-800 dark:text-gray-200 leading-loose m-0">عشان يثبتلك إن الفكرة ملهاش حدود، دكتور محمود جمع كل جداول الأدوية الورقية اللي بيستخدمها في عيادته واداها للـ AI وقاله اعملي بيها أبليكيشن! بقى كل المطلوب يفتح الأبليكيشن يختار (بالغ ولا طفل؟ مسكن ولا مضاد حيوي؟ سبب الاستخدام؟)، فوراً الأبليكيشن يديله (اسم الدواء والجرعة)! وفر وقت جبار وحول جدول صامت لأداة تفاعلية.</p>
+                </div>
+
+                <!-- جدول ملخص تطبيقات Vibe Coding -->
+                <div class="overflow-x-auto my-10 border border-gray-300 dark:border-gray-700 rounded-2xl shadow-sm">
+                    <table class="w-full text-base text-right bg-white dark:bg-[#0a1412] min-w-[700px] border-collapse">
+                        <thead class="bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-dark dark:text-brand-green border-b border-gray-300 dark:border-gray-700">
+                            <tr>
+                                <th class="p-4 border-l border-gray-300 dark:border-gray-700 whitespace-nowrap">اسم التطبيق</th>
+                                <th class="p-4 border-l border-gray-300 dark:border-gray-700">المشكلة اللي بيحلها</th>
+                                <th class="p-4">الميزة البرمجية الأقوى (Superpower)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-800 dark:text-gray-200 leading-loose">
+                            <tr class="border-b border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#0c1715] transition">
+                                <td class="p-4 font-bold text-brand-teal border-l border-gray-300 dark:border-gray-700 whitespace-nowrap">متابعة العادات</td>
+                                <td class="p-4 border-l border-gray-300 dark:border-gray-700">عدم الالتزام ونسيان المهام اليومية.</td>
+                                <td class="p-4">إحصائيات حية وأرشفة وتحديث بمجرد الضغط على (صح).</td>
+                            </tr>
+                            <tr class="border-b border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#0c1715] transition">
+                                <td class="p-4 font-bold text-brand-teal border-l border-gray-300 dark:border-gray-700 whitespace-nowrap">داشبورد الحلقات</td>
+                                <td class="p-4 border-l border-gray-300 dark:border-gray-700">صعوبة حساب تكاليف وأوقات الطلاب المتغيرة.</td>
+                                <td class="p-4 font-bold text-blue-600 dark:text-blue-400">زرار الـ Export اللي بيصدر البيانات فوراً لـ Google Sheets.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-[#0c1715] transition">
+                                <td class="p-4 font-bold text-brand-teal border-l border-gray-300 dark:border-gray-700 whitespace-nowrap">الأدوية الطبية</td>
+                                <td class="p-4 border-l border-gray-300 dark:border-gray-700">تضييع الوقت في البحث داخل جداول ورقية.</td>
+                                <td class="p-4">فلاتر سريعة (بالغ/طفل - نوع الألم) تظهر العلاج في ثانية.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- الباب الثالث -->
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-gamepad text-brand-green text-lg"></i> الباب الثالث: تصميم الألعاب التفاعلية بـ Canvas 🎮
+                </h3>
+                <p class="mb-6">في وسط المحاضرة، استاذه هيا سألت: <em>"ينفع أعمل ألعاب شكلها ظريف للأطفال زي درس المذكر والمؤنث؟"</em> دكتور محمود فتح مساعد مخصص للألعاب واستخدم מيزة الـ <strong>Canvas</strong>.</p>
+                <div class="grid md:grid-cols-2 gap-6 mb-10">
+                    <div class="bg-gray-50 dark:bg-[#070e0c] p-6 rounded-2xl border-2 border-gray-200 dark:border-brand-teal/30 shadow-sm">
+                        <strong class="text-brand-dark dark:text-white block mb-3 text-lg"><i class="fa-solid fa-hand-pointer text-brand-teal"></i> حكايات المذكر والمؤنث</strong>
+                        <p class="leading-loose text-gray-700 dark:text-gray-200 text-sm">الكانفاس صمم لعبة فيها سلتين. بدردشة بسيطة، طلبنا تعديل عشان الكلمات تتسحب (Drag and Drop) وتكون معاها صورة معبرة. اللعبة اتعدلت في ثواني وبقت شغالة باللمس!</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-[#070e0c] p-6 rounded-2xl border-2 border-gray-200 dark:border-brand-teal/30 shadow-sm">
+                        <strong class="text-brand-dark dark:text-white block mb-3 text-lg"><i class="fa-solid fa-train text-brand-green"></i> قطار حروف الجر</strong>
+                        <p class="leading-loose text-gray-700 dark:text-gray-200 text-sm">عملنا لعبة تانية؛ القطار بيجر الكلمة، والطفل يختار حرف الجر. لو صح القطار يمشي مع تشجيع، ولو غلط يقف! (تريكة: حدث تعليمات المساعد الأساسية عشان يبرمج دايماً بخاصية السحب).</p>
+                    </div>
+                </div>
+
+                <!-- الباب الرابع والخامس -->
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-globe text-brand-green text-lg"></i> الباب الرابع: تصميم المواقع (Websites) والبورتفوليو 🌐
+                </h3>
+                <p class="mb-6">عايزين نعمل صفحة هبوط (Landing Page) لخدماتنا. أول خطوة هي <strong>"التغذية البصرية"</strong>: بتدخل على Behance تشوف تصميم يعجبك، تحمله كصورة، وتروح للـ AI تقوله: "عايز أعمل زي ده بالداتا بتاعتي".</p>
+                <p class="mb-6"><strong>ليه أعمل موقع؟</strong> الموقع بيدي احترافية، بس الأهم هو <strong>سر الـ Pixel</strong>! البيكسل ده كود بنحطه عشان نتتبع أي حد دخل من إعلان فيسبوك ومشتراش، فنقدر نعمله إعادة استهداف (Retargeting) بإعلان تاني فيه خصم!</p>
+
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-video text-brand-green text-lg"></i> الباب الخامس: سحر استخراج الأكواد من الفيديوهات (Video to Code) 🪄
+                </h3>
+                <p class="mb-6">تخيل لقيت موقع عاجبك الأنيميشن بتاعه.. افتح <strong>تسجيل الشاشة (Screen Record)</strong>، صور الموقع واتكلم بصوتك: <em>"يا جيميناي، عايز آخد نفس الأنيميشن اللي بيمسح الكلام، وضيف البيانات من الـ CV بتاعي"</em>. ارفع الفيديو وملف الـ CV للـ AI! هيحلل الفيديو ويبنيلك كود الموقع بالمللي!</p>
+
+                <!-- الباب السادس -->
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-robot text-brand-green text-lg"></i> الباب السادس: عملاق البرمجة Claude وتصميم البورتفوليو 🤖
+                </h3>
+                <p class="mb-6">دكتور محمود أكد إن <strong>أفضل نموذج لغوي في البرمجة وكتابة الأكواد هو Claude</strong>. جربنا نرفع CV استاذه أبرار لكلود وقلنا له يعمله بورتفوليو بأنيميشن. النتيجة كانت موقع احترافي متناسق جداً.</p>
+                <div class="bg-yellow-50 dark:bg-[#1a1400] p-6 rounded-2xl border-2 border-yellow-400/50 my-6 shadow-sm">
+                    <p class="font-bold text-yellow-700 dark:text-yellow-500 mb-2"><i class="fa-solid fa-circle-exclamation"></i> ملحوظة بخصوص الاشتراكات:</p>
+                    <p class="text-sm m-0 leading-loose text-gray-800 dark:text-gray-200">كلود قوي جداً برمجياً، بس نسخته المجانية الليميت بتاعها ضيق (10 لـ 20 رسالة). لو إنت مركز في البرمجة، اشترك في كلود. لو تركيزك على البحث العميق، خليك في جيميناي أو ChatGPT. اشترك في اللي بيخدم مجالك!</p>
+                </div>
+
+                <!-- الباب السابع -->
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-cloud-arrow-up text-brand-green text-lg"></i> الباب السابع: رفع موقعك وتحديثه مجاناً (GitHub و Postimages) 🚀
+                </h3>
+                <p class="mb-6">عملت الموقع كـ كود HTML شغال على جهازك بس؟ دكتور محمود جابلك الحل المجاني والاحترافي عشان تخليه "لايف":</p>
+                
+                <div class="space-y-6 mb-10">
+                    <div class="bg-white dark:bg-brand-darkcard p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                        <h4 class="font-bold text-brand-dark dark:text-white mb-4 text-lg"><i class="fa-brands fa-github text-brand-teal ml-2"></i> 1. رفع الموقع على الإنترنت عبر (GitHub)</h4>
+                        <ol class="list-decimal list-inside space-y-3 text-sm text-gray-700 dark:text-gray-200 leading-loose">
+                            <li>اعمل (New repository) يعني مستودع جديد وسميه.</li>
+                            <li>اختار (Upload an existing file) وارفع الكود. <strong>السر هنا ⚠️: إزاي تتأكد إن الكود ده HTML؟ هتلاقيه دايماً بيبدأ بـ <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded text-red-500">&lt;!DOCTYPE html&gt;</code>. لو حملته كملف هتلاقي صيغته <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded text-red-500">.html</code>، ولو نسخت الكود بنفسك تتأكد إنه بيبدأ بالكلمة دي. ولما ترفعه لازم تسمي الملف <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded text-red-500">index.html</code> من غير أي مسافات!</strong></li>
+                            <li>دوس (Commit changes).</li>
+                            <li>روح لـ (Settings) ⬅️ (Pages) ⬅️ خلي הـ (Branch) على (Main) ودوس Save. استنى دقيقتين وهتلاقي اللينك ظهر معاك!</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white dark:bg-brand-darkcard p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                        <h4 class="font-bold text-brand-dark dark:text-white mb-4 text-lg"><i class="fa-solid fa-pen-to-square text-brand-teal ml-2"></i> 2. إزاي أحدث الموقع (Update Code)؟</h4>
+                        <p class="text-sm text-gray-700 dark:text-gray-200 leading-loose">ادخل على المستودع في GitHub، ودوس على ملف index.html، هتلاقي علامة (قلم Edit). امسح الكود القديم، واعمل Paste للكود الجديد، ودوس (Commit changes). الموقع هيتحدث فوراً للمستخدمين!</p>
+                    </div>
+
+                    <div class="bg-brand-teal/10 dark:bg-[#070e0c] p-6 rounded-2xl border-2 border-brand-teal/30 shadow-sm">
+                        <h4 class="font-bold text-brand-dark dark:text-white mb-4 text-lg"><i class="fa-regular fa-image text-brand-teal ml-2"></i> 3. استضافة الصور والفيديوهات (التريكة الصايعة) 📸</h4>
+                        <ul class="list-disc list-inside space-y-3 text-sm text-gray-800 dark:text-gray-200 leading-loose">
+                            <li><strong>للصور:</strong> הـ AI مش بيعرف يقرأ صورة ترفعهاله في الشات. روح لموقع <strong>Postimages</strong>، ارفع صورتك، وخد (Direct Link - الرابط المباشر) واديه للـ AI يدمجه في الكود.</li>
+                            <li><strong>للفيديوهات:</strong> ارفع الفيديو على قناتك في يوتيوب. لو مش عايزه يظهر للعامة خليه (Unlisted - غير مدرج)، وخد اللينك اديه لجيميناي. كده هيظهر في موقعك بس ومحدش هيشوفه بالصدفة! <strong>ولو عاوزه يظهر على موقعك وعلى قناتك في نفس الوقت عشان تجيب مشاهدات، خليه عادي (Public - علني) وخد اللينك بتاعه.</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- الباب الثامن -->
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-brands fa-chrome text-brand-green text-lg"></i> الباب الثامن: برمجة إضافات المتصفح (Chrome Extensions) 🧩
+                </h3>
+                <p class="mb-6">إنت تقدر تبرمج إضافة لجوجل كروم! دكتور محمود طلب من Google AI Studio: <em>"عاوز إضافة متصفح تبقى معايا، تحول كلامي اللي بقوله في المايك لنص لايف عشان توفر عليا وقت الكتابة"</em>.</p>
+                <div class="bg-gray-50 dark:bg-[#070e0c] p-6 rounded-2xl border-2 border-gray-200 dark:border-brand-teal/30 shadow-sm mb-10">
+                    <h4 class="font-bold text-brand-dark dark:text-white mb-3">إزاي نسطبها؟</h4>
+                    <ul class="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-200 leading-loose">
+                        <li>حمل الملف المضغوط اللي הـ AI طلعه وفك الضغط في فولدر.</li>
+                        <li>افتح جوجل كروم ⬅️ Extensions ⬅️ فَعل (Developer mode) من فوق.</li>
+                        <li>دوس (Load unpacked) واختار الفولدر. الإضافة هتظهر فوق وتشتغل فوراً!</li>
+                    </ul>
+                </div>
+
+                <!-- الباب التاسع -->
+                <h3 class="text-2xl font-bold text-brand-dark dark:text-white mt-16 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-paintbrush text-brand-green text-lg"></i> الباب التاسع: سحر Canva AI والتحذير الأهم 💳
+                </h3>
+                <p class="mb-6">لو معندكش طاقة للأكواد، <strong>Canva AI</strong> بيبنيلك الموقع بالوصف وتقدر تعدله بطريقة السحب والإفلات وتعمله Publish.</p>
+                
+                <div class="bg-red-50 dark:bg-[#1a0505] p-6 md:p-8 rounded-3xl border-2 border-red-500 shadow-lg my-10 transform hover:scale-[1.01] transition-transform">
+                    <h4 class="font-black text-red-700 dark:text-red-500 mb-4 text-2xl flex items-center gap-3">
+                        <i class="fa-solid fa-skull-crossbones text-3xl"></i> تحذير شديد اللهجة بخصوص بوابات الدفع والبيانات:
+                    </h4>
+                    <p class="text-gray-900 dark:text-gray-200 leading-loose text-base md:text-lg m-0">
+                        لو هتعمل موقع بيبيع منتجات.. <strong>إياك تعتمد على الـ AI في جزئية الدفع وإدخال الفيزا!</strong><br><br>
+                        الـ AI يعملك الواجهة واللاندينج بيج.. لكن كل ما الموقع يكون فيه إن العميل يدخل بيانات خاصة (سواء فيزا، أو إيميل، أو باسوورد) بتبقى في فرصة للثغرات اللي ممكن حد يسحب منها البيانات دي من موقعك. لو قررت تخلي موقعك يستقبل البيانات دي، <strong>لازم لازم تتابع مع مبرمج متخصص</strong>.<br><br>
+                        <span class="font-bold text-brand-teal dark:text-brand-green"><i class="fa-solid fa-lightbulb"></i> الحل الآمن والصايع:</span> ممكن تخلي الدفع يتم بره الموقع! حط في الموقع زرار يخليه "يتواصل معاك على الواتساب"، أو حط رقم تحويل (مثلاً فودافون كاش) واطلب من العميل يبعتلك سكرين شوت بالتحويل على الواتساب. إنت كده في الأمان 100% وبعيد عن أي ثغرات!
+                    </p>
+                </div>
+
+                <!-- جدول ملخص أدوات الـ Vibe Coding -->
+                <div class="overflow-x-auto my-10 border border-gray-300 dark:border-gray-700 rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-brand-teal mb-4 text-xl px-4 pt-4">📊 خلاصة أدوات الـ Vibe Coding المساعدة:</h4>
+                    <table class="w-full text-base text-right bg-white dark:bg-[#0a1412] min-w-[700px] border-collapse">
+                        <thead class="bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-dark dark:text-brand-green border-b border-gray-300 dark:border-gray-700">
+                            <tr>
+                                <th class="p-4 border-l border-gray-300 dark:border-gray-700">المهمة</th>
+                                <th class="p-4 border-l border-gray-300 dark:border-gray-700">الأداة المستخدمة</th>
+                                <th class="p-4">الفائدة العملية</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-800 dark:text-gray-200 leading-loose">
+                            <tr class="border-b border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#0c1715] transition">
+                                <td class="p-4 font-bold text-blue-600 dark:text-blue-400 border-l border-gray-300 dark:border-gray-700 whitespace-nowrap">بناء الأكواد</td>
+                                <td class="p-4 font-bold border-l border-gray-300 dark:border-gray-700">Gemini Canvas / Claude</td>
+                                <td class="p-4">تحويل الأفكار والفيديوهات لأكواد ومواقع تفاعلية.</td>
+                            </tr>
+                            <tr class="border-b border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#0c1715] transition">
+                                <td class="p-4 font-bold text-purple-600 dark:text-purple-500 border-l border-gray-300 dark:border-gray-700 whitespace-nowrap">استضافة المواقع</td>
+                                <td class="p-4 font-bold border-l border-gray-300 dark:border-gray-700">GitHub (Pages)</td>
+                                <td class="p-4">رفع المواقع لتصبح حية برابط مجاني قابل للمشاركة.</td>
+                            </tr>
+                            <tr class="border-b border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#0c1715] transition">
+                                <td class="p-4 font-bold text-yellow-600 dark:text-yellow-500 border-l border-gray-300 dark:border-gray-700 whitespace-nowrap">استضافة الصور</td>
+                                <td class="p-4 font-bold border-l border-gray-300 dark:border-gray-700">Postimages</td>
+                                <td class="p-4">توليد "رابط مباشر" للصور لدمجها في الأكواد.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-[#0c1715] transition">
+                                <td class="p-4 font-bold text-green-600 dark:text-green-500 border-l border-gray-300 dark:border-gray-700 whitespace-nowrap">إضافات المتصفح</td>
+                                <td class="p-4 font-bold border-l border-gray-300 dark:border-gray-700">Google AI Studio</td>
+                                <td class="p-4">برمجة Extensions تسهل الشغل اليومي على كروم.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. تحدي الأسبوع (Weekly Challenge) -->
+        <section id="challenge-zone" class="scroll-mt-24 bg-white dark:bg-brand-darkcard border-2 border-brand-green/50 dark:border-brand-green/60 rounded-[2rem] p-6 md:p-10 shadow-xl mt-16">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="p-4 bg-brand-green/10 dark:bg-brand-green/20 text-brand-green rounded-2xl border border-brand-green/30">
+                    <i class="fa-solid fa-trophy text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-black border-b-4 border-brand-teal pb-2 inline-block dark:text-white">تاسكات الأسبوع الثامن 🎯</h2>
+            </div>
+            
+            <p class="mb-10 text-gray-700 dark:text-gray-200 font-semibold text-xl leading-loose">
+                بعد المحاضرة، إنت بقى معاك المعرفة والقدرة إنك تبرمج أدواتك بنفسك. عشان تدخل تحدي أفضل تطبيق/موقع على الجروب، دي التاسكات المطلوبة منك:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Task 1 -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-t-8 border-t-brand-teal rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all flex flex-col">
+                    <h3 class="font-bold text-xl text-brand-teal dark:text-brand-green mb-4 flex items-center gap-3 border-b border-gray-200 dark:border-brand-teal/30 pb-3">
+                        <i class="fa-solid fa-laptop-code"></i> 1. ابني موقعك أو البورتفوليو بتاعك
+                    </h3>
+                    <p class="text-base text-gray-700 dark:text-gray-200 leading-loose">
+                        استخدم (Gemini Canvas) أو (Claude) عشان تبني موقع بيعرض خدماتك أو بورتفوليو لخبراتك.
+                    </p>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-t-8 border-t-brand-teal rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all flex flex-col">
+                    <h3 class="font-bold text-xl text-brand-teal dark:text-brand-green mb-4 flex items-center gap-3 border-b border-gray-200 dark:border-brand-teal/30 pb-3">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> 2. ارفع الموقع وشاركه
+                    </h3>
+                    <p class="text-base text-gray-700 dark:text-gray-200 leading-loose">
+                        استخدم GitHub لرفع كود الـ HTML، وشاركنا الرابط على الجروب.
+                    </p>
+                </div>
+
+                <!-- Task 3 -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-t-8 border-t-brand-teal rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all flex flex-col">
+                    <h3 class="font-bold text-xl text-brand-teal dark:text-brand-green mb-4 flex items-center gap-3 border-b border-gray-200 dark:border-brand-teal/30 pb-3">
+                        <i class="fa-solid fa-mobile-screen"></i> 3. أبليكيشن مهامك اليومية
+                    </h3>
+                    <p class="text-base text-gray-700 dark:text-gray-200 leading-loose">
+                        ابتكر فكرة أبليكيشن يسهل عليك شغلك (متابعة عادات، حساب مصاريف، داشبورد) وصممه بالـ AI وشاركنا تجربتك.
+                    </p>
+                </div>
+            </div>
+
+            <!-- الملحوظة السحرية -->
+            <div class="bg-gradient-to-r from-brand-teal/10 to-brand-green/10 dark:from-[#0a1a15] dark:to-[#071310] p-6 md:p-8 rounded-3xl border-2 border-brand-teal/30 shadow-md mt-10 transform hover:scale-[1.01] transition-transform">
+                <h3 class="font-bold text-brand-dark dark:text-white mb-4 text-xl flex items-center gap-3">
+                    <i class="fa-solid fa-lightbulb text-yellow-500 text-2xl"></i> ملحوظة هامة:
+                </h3>
+                <p class="text-lg text-gray-800 dark:text-gray-200 leading-loose mb-6">
+                    تقدر تستعين بالمساعد الشخصي <strong>Web/App Mood</strong> سواء إنه يساعدك في ابتكار الفكرة أو في التنفيذ العملي:
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://gemini.google.com/gem/ccc6a7afa824" target="_blank" class="bg-[#4285f4] text-white font-bold py-3 px-6 rounded-xl hover:bg-[#3367d6] transition-all shadow-md flex items-center gap-3">
+                        <i class="fa-brands fa-google text-xl"></i> العمل على Gemini
+                    </a>
+                    <a href="https://chatgpt.com/g/g-68f871de1834819187de2b11bd4af145-web-app-mood" target="_blank" class="bg-[#10a37f] text-white font-bold py-3 px-6 rounded-xl hover:bg-[#0e906f] transition-all shadow-md flex items-center gap-3">
+                        <i class="fa-solid fa-robot text-xl"></i> العمل على ChatGPT
+                    </a>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- 3. صندوق الأدوات والمساعدين (Tools Zone) -->
+        <section id="tools-zone" class="scroll-mt-24 bg-white dark:bg-brand-darkcard border-2 border-gray-200 dark:border-brand-teal/60 rounded-[2rem] p-6 md:p-10 shadow-xl mt-16 relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="p-4 bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal dark:text-brand-green rounded-2xl border border-brand-teal/30">
+                        <i class="fa-solid fa-toolbox text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-black border-b-4 border-brand-teal pb-2 inline-block dark:text-white">صندوق أدواتك السحرية 🧰</h2>
+                </div>
+
+                <p class="text-lg text-gray-700 dark:text-gray-200 mb-8 leading-loose">احفظ التجميعة دي عندك عشان تشتغل منها على طول في الـ Vibe Coding:</p>
+
+                <!-- الأدوات والمنصات الأساسية -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] rounded-3xl p-8 border-2 border-gray-200 dark:border-brand-teal/40 shadow-sm mb-12">
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                        <a href="https://claude.ai/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-2xl p-4 text-center transition flex flex-col items-center gap-3 group justify-center">
+                            <i class="fa-solid fa-robot text-3xl text-purple-600 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-bold text-sm text-brand-dark dark:text-gray-200">Claude AI</span>
+                            <span class="text-xs text-gray-500 mt-1">لبرمجة الأكواد القوية</span>
+                        </a>
+                        
+                        <a href="https://github.com/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-2xl p-4 text-center transition flex flex-col items-center gap-3 group justify-center">
+                            <i class="fa-brands fa-github text-3xl text-gray-800 dark:text-gray-400 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-bold text-sm text-brand-dark dark:text-gray-200">GitHub</span>
+                            <span class="text-xs text-gray-500 mt-1">لاستضافة موقعك مجاناً</span>
+                        </a>
+
+                        <a href="https://postimages.org/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-2xl p-4 text-center transition flex flex-col items-center gap-3 group justify-center">
+                            <i class="fa-solid fa-image text-3xl text-blue-500 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-bold text-sm text-brand-dark dark:text-gray-200">Postimages</span>
+                            <span class="text-xs text-gray-500 mt-1">لتحويل الصور لروابط مباشرة</span>
+                        </a>
+
+                        <a href="https://aistudio.google.com/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-2xl p-4 text-center transition flex flex-col items-center gap-3 group justify-center">
+                            <i class="fa-brands fa-google text-3xl text-red-500 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-bold text-sm text-brand-dark dark:text-gray-200">Google AI Studio</span>
+                            <span class="text-xs text-gray-500 mt-1">لإضافات المتصفح</span>
+                        </a>
+
+                        <a href="https://www.canva.com/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-2xl p-4 text-center transition flex flex-col items-center gap-3 group justify-center col-span-2 md:col-span-1 w-full mx-auto">
+                            <i class="fa-solid fa-pen-to-square text-3xl text-[#00c4cc] group-hover:scale-110 transition-transform"></i>
+                            <span class="font-bold text-sm text-brand-dark dark:text-gray-200">Canva AI</span>
+                            <span class="text-xs text-gray-500 mt-1">لتصميم المواقع السريعة</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- كتيبة المساعدين (Web/App Mood) -->
+                <div class="bg-gradient-to-l from-gray-50 to-white dark:from-[#070e0c] dark:to-[#0a1412] rounded-[2rem] p-8 md:p-10 border-2 border-gray-200 dark:border-brand-teal/40 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-3 h-full bg-gradient-to-b from-brand-teal to-brand-green"></div>
+                        <h3 class="font-bold text-2xl text-brand-dark dark:text-white mb-6 border-b border-brand-teal/30 pb-4 flex items-center gap-3">
+                            <i class="fa-solid fa-laptop-code text-brand-teal dark:text-brand-green"></i> المساعد الشخصي (Web/App Mood)
+                        </h3>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 mb-10 font-semibold leading-loose">مساعد ذكاء اصطناعي عبقري مخصص لتحويل أفكارك إلى تطبيقات ومواقع متكاملة بكلمات بسيطة:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                            <!-- رابط ChatGPT -->
+                            <a href="https://chatgpt.com/g/g-68f871de1834819187de2b11bd4af145-web-app-mood" target="_blank" class="bg-white dark:bg-brand-darkcard border-2 border-gray-200 dark:border-brand-teal/30 rounded-2xl p-6 transition flex items-center gap-5 hover:shadow-2xl hover:-translate-y-2 hover:border-brand-teal dark:hover:border-brand-green group">
+                                <div class="w-16 h-16 rounded-full bg-[#10a37f] text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shrink-0">
+                                    <i class="fa-solid fa-robot text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-brand-dark dark:text-white text-xl mb-2">Custom GPT</h4>
+                                    <p class="text-base text-gray-500 dark:text-gray-400 m-0">العمل على ChatGPT</p>
+                                </div>
+                            </a>
+
+                            <!-- رابط Gemini -->
+                            <a href="https://gemini.google.com/gem/ccc6a7afa824" target="_blank" class="bg-white dark:bg-brand-darkcard border-2 border-gray-200 dark:border-brand-teal/30 rounded-2xl p-6 transition flex items-center gap-5 hover:shadow-2xl hover:-translate-y-2 hover:border-brand-teal dark:hover:border-brand-green group">
+                                <div class="w-16 h-16 rounded-full bg-[#4285f4] text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shrink-0">
+                                    <i class="fa-brands fa-google text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-brand-dark dark:text-white text-xl mb-2">Gemini Gem</h4>
+                                    <p class="text-base text-gray-500 dark:text-gray-400 m-0">العمل على منصة جوجل</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. الروابط والمجتمع (Community) -->
+    <footer class="bg-white dark:bg-[#050a09] border-t-2 border-gray-200 dark:border-brand-teal/50 mt-16 py-12 shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- 1. أدوات الدبلومة -->
+            <div class="flex flex-col h-full">
+                <h4 class="font-bold text-brand-dark dark:text-brand-green mb-4 text-lg border-r-4 border-brand-teal pr-2 text-right shrink-0">أدوات الدبلومة 🔗</h4>
+                <div class="bg-gray-50 dark:bg-brand-darkcard rounded-xl p-5 border border-gray-300 dark:border-brand-teal/50 flex-1 text-right flex flex-col justify-start">
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="https://notebooklm.google.com/notebook/7b7f75b1-77f6-4363-ada6-84c730d6bfc7" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-book-open-reader text-lg w-5 text-center text-brand-teal dark:text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">نوت بوك الدبلومة</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://mahmoudtaru.github.io/Smarter-With-Ai-Round-4/" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-laptop-code text-lg w-5 text-center text-brand-teal dark:text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">تطبيق الدبلومة الأساسي</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://mahmoudtaru.github.io/Smarter-With-Ai-course/" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-globe text-lg w-5 text-center text-brand-teal dark:text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">موقع الدبلومة الشامل</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. مسارات ومساعدين -->
+            <div class="flex flex-col h-full">
+                <h4 class="font-bold text-brand-dark dark:text-brand-green mb-4 text-lg border-r-4 border-yellow-500 pr-2 text-right shrink-0">مسارات ومساعدين 🎁</h4>
+                <div class="bg-gray-50 dark:bg-brand-darkcard rounded-xl p-5 border border-gray-300 dark:border-brand-teal/50 flex-1 text-right flex flex-col justify-start">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 font-semibold leading-relaxed">للوصول السريع لكل المسارات المحدثة 💚</p>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="https://mahmoudtaru.github.io/Smarter-Workflows/" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-route text-lg w-5 text-center text-brand-teal dark:text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">منصة المسارات (Workflows)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtube.com/@smarterwithai18?si=aMFzVqyd1bK0QRSV" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-brands fa-youtube text-lg w-5 text-center text-red-500 shrink-0"></i> 
+                                <span class="flex-1 text-right">قناة اليوتيوب الرسمية</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. المجتمع والدعم -->
+            <div class="flex flex-col h-full">
+                <h4 class="font-bold text-brand-dark dark:text-brand-green mb-4 text-lg border-r-4 border-brand-teal pr-2 text-right shrink-0">المجتمع والدعم 🤝</h4>
+                <div class="bg-gray-50 dark:bg-brand-darkcard rounded-xl p-5 border border-gray-300 dark:border-brand-teal/50 flex-1 text-right flex flex-col justify-start">
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="https://www.facebook.com/groups/1106148034264004" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-brands fa-facebook text-lg w-5 text-center text-blue-600 shrink-0"></i> 
+                                <span class="flex-1 text-right">جروب الفيسبوك العام</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/Smarter_With_Ai" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-brands fa-telegram text-lg w-5 text-center text-blue-500 shrink-0"></i> 
+                                <span class="flex-1 text-right">قناة التليجرام العامة</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/c/3331953900/4" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-list-check text-lg w-5 text-center text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">قناة التاسكات (للدفعة)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://chat.whatsapp.com/C68FsQh5eYM7দ্দaKAXCk9vQ" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-brands fa-whatsapp text-lg w-5 text-center text-green-500 shrink-0"></i> 
+                                <span class="flex-1 text-right">جروب الواتساب (للدفعة)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/c/3331953900/1" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-comments text-lg w-5 text-center text-blue-400 shrink-0"></i> 
+                                <span class="flex-1 text-right">جروب المناقشات (للدفعة)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4. العلامة التجارية -->
+            <div class="flex flex-col items-center justify-center text-center h-full">
+                <img src="https://i.postimg.cc/j512mZ0r/lwjw-image-hosting.jpg" alt="Smarter With AI Logo" class="w-20 h-20 rounded-2xl object-contain shadow-md mb-4 bg-white border-2 border-brand-teal/30 dark:border-brand-teal">
+                <div class="font-extrabold text-2xl text-brand-dark dark:text-white">Smarter With <span class="text-brand-green">AI</span></div>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">نصنع الفارق بالذكاء الاصطناعي</p>
+            </div>
+        </div>
+        
+        <div class="text-center text-sm text-gray-400 dark:text-gray-500 mt-12 border-t border-gray-200 dark:border-brand-teal/30 pt-6 pb-24 md:pb-6">
+            جميع الحقوق محفوظة &copy; 2026 لـ Smarter With AI
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Dark/Light Mode Toggle ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+    </script>
+</body>
+</html>
